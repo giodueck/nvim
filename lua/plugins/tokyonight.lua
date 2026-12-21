@@ -58,3 +58,7 @@ vim.cmd('hi GitSignsStagedTopDelete guifg=#f7768e')
 
 -- Load colorscheme
 vim.cmd('colorscheme tokyonight-night')
+
+-- Don't use purple for sneak matches
+vim.cmd('hi! link Sneak Search')
+vim.cmd('hi! link SneakCurrent CurSearch')
