@@ -201,6 +201,7 @@ require('lazy').setup({
     -- LaTeX functonality
     {
       "lervag/vimtex",
+      lazy = true,
       init = function()
         --vim.g.vimtex_options = "go here"
       end,
@@ -295,6 +296,7 @@ require('lazy').setup({
     -- Debug print helper
     {
       "andrewferrier/debugprint.nvim",
+      lazy = false,
       dependencies = {
         "nvim-mini/mini.hipatterns",     -- Optional: Needed for line highlighting ('fine-grained' hipatterns plugin)
         "nvim-telescope/telescope.nvim", -- Optional: If you want to use the `:Debugprint search` command with telescope.nvim
