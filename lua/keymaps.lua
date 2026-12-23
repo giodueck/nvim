@@ -35,9 +35,6 @@ vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { noremap = true, desc = "Escape to 
 --  Changed to "gq": some vim-fugitive windows have this command, but not all for some reason
 vim.keymap.set("n", "gq", ":bd<CR>", { noremap = true, desc = 'Destroy current buffer', silent = true })
 
--- Quit without destroying buffer
-vim.keymap.set("n", "Q", ":q<CR>", { noremap = true, desc = 'Quit', silent = true })
-
 -- Vertical navigation
 vim.cmd("nnoremap <C-d> <C-d>zz")
 vim.cmd("nnoremap <C-u> <C-u>zz")
@@ -66,3 +63,13 @@ vim.keymap.del("n", "grr")
 vim.keymap.del("n", "gra")
 vim.keymap.del("x", "gra")
 vim.keymap.del("n", "grn")
+
+-- { } navigation without cluttering the jumplist
+vim.keymap.set("n", "{", ":<C-u>execute \"keepjumps norm! \" . v:count1 . \"{\"<CR>", { noremap = true, silent = true })
+vim.keymap.set("n", "}", ":<C-u>execute \"keepjumps norm! \" . v:count1 . \"}\"<CR>", { noremap = true, silent = true })
+
+-- Use <C-q> to clear multicursors, as <C-l> is used by tmux-navigator
+vim.keymap.set("n", "<C-q>", function()
+    local ns = vim.api.nvim_create_namespace('nvim.multicursor')
+    vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end, { desc = 'Clear multicursors' })
